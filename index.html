@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dušan Đuriš — Software Engineer from Novi Sad, Serbia. Building intelligent systems and full-stack web experiences." />
-  <meta name="keywords" content="software engineer, full-stack, machine learning, AI, Python, Java, Spring Boot, Novi Sad" />
+  <meta name="description" content="Dušan Đuriš — Software Engineer from Novi Sad, Serbia. Building intelligent systems, evaluated LLM/RAG pipelines and full-stack web experiences." />
+  <meta name="keywords" content="software engineer, full-stack, machine learning, AI, LLM, RAG, Python, Java, Spring Boot, FastAPI, Docker, Novi Sad" />
   <meta name="author" content="Dušan Đuriš" />
   <meta property="og:title" content="Dušan Đuriš — Software Engineer" />
-  <meta property="og:description" content="Building intelligent systems and full-stack web experiences." />
+  <meta property="og:description" content="Building intelligent systems, evaluated LLM/RAG pipelines and full-stack web experiences." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://djuris72.github.io/" />
+  <meta property="og:image" content="https://djuris72.github.io/web-app-manifest-512x512.png" />
+  <link rel="canonical" href="https://djuris72.github.io/" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -74,7 +77,7 @@
 
         <p class="hero-subtitle">Software Engineer building<br class="br-desktop" /> intelligent systems &amp; full-stack experiences</p>
 
-        <p class="hero-desc">I build modern software solutions — from scalable web applications to AI-powered systems.</p>
+        <p class="hero-desc">I build modern software solutions — from full-stack web applications to AI-powered systems, including retrieval-augmented generation (RAG) with a proper evaluation harness.</p>
 
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -118,10 +121,10 @@
               I enjoy building things — from full-stack web apps with databases, to AI models that classify images or recognize license plates. I love tackling problems that sit at the intersection of <span class="accent">software</span> and <span class="highlight">intelligence</span>.
             </p>
             <p class="about-body">
-              Passionate software engineer focused on solving problems through technology. I enjoy creating systems that combine software engineering with intelligent solutions. Software Engineering graduate of the University Singidunum, with a background in IT from secondary school.
+              Passionate software engineer focused on solving problems through technology. I enjoy creating systems that combine software engineering with intelligent solutions. Software Engineering graduate of the University Singidunum, with a background in IT from secondary school. My latest project is an evaluated RAG system over the Ultralytics YOLO documentation, where I learned to measure AI systems instead of just demoing them.
             </p>
             <div class="about-stats">
-              <div class="stat"><span class="stat-num">6</span><span class="stat-label">GitHub Repos</span></div>
+              <div class="stat"><span class="stat-num">8</span><span class="stat-label">Projects</span></div>
               <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Coding</span></div>
               <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Curiosity</span></div>
             </div>
@@ -151,6 +154,10 @@
                   <span class="skill-tag accent-tag">EasyOCR</span>
                   <span class="skill-tag accent-tag">scikit-learn</span>
                   <span class="skill-tag accent-tag">Jupyter</span>
+                  <span class="skill-tag accent-tag">RAG</span>
+                  <span class="skill-tag accent-tag">LLM Evaluation</span>
+                  <span class="skill-tag accent-tag">sentence-transformers</span>
+                  <span class="skill-tag accent-tag">Ollama</span>
                 </div>
               </div>
 
@@ -161,6 +168,7 @@
                   <span class="skill-tag">Node.js</span>
                   <span class="skill-tag">Express.js</span>
                   <span class="skill-tag">REST APIs</span>
+                  <span class="skill-tag">FastAPI</span>
                   <span class="skill-tag">Maven</span>
                 </div>
               </div>
@@ -180,7 +188,10 @@
               <div class="skill-group">
                 <span class="skill-group-label mono">Frontend &amp; Tools</span>
                 <div class="skill-tags">
+                  <span class="skill-tag">React</span>
                   <span class="skill-tag">Thymeleaf</span>
+                  <span class="skill-tag">Docker</span>
+                  <span class="skill-tag">pytest</span>
                   <span class="skill-tag">Git</span>
                   <span class="skill-tag">GitHub</span>
                   <span class="skill-tag">Linux</span>
@@ -204,7 +215,65 @@
 
         <div class="projects-grid">
 
-          <!-- Project 1: ANPR (Bachelor's thesis) — featured -->
+          <!-- Project: YOLO Docs RAG -->
+          <article class="project-card project-featured">
+            <div class="project-card-inner">
+              <div class="project-header">
+                <div class="project-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <div class="project-badges">
+                  <span class="badge badge-featured">Latest</span>
+                  <span class="badge badge-ai">AI / LLM</span>
+                </div>
+              </div>
+              <h3 class="project-name">YOLO Docs RAG</h3>
+              <p class="project-desc">
+                Retrieval-augmented question answering over the Ultralytics YOLO documentation, built to be measured. A hand-written evaluation set drove every decision: a source filter and a cross-encoder reranker raised hit@1 from 0.35 to 0.71, and reading failed answers exposed a chunking bug (the argument tables were missing from the index) whose fix lifted hit@5 from 0.87 to 0.97. Includes a held-out set run once, local LLMs via Ollama, a FastAPI service, Docker and unit tests.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">RAG</span>
+                <span class="tech-tag">Chroma</span>
+                <span class="tech-tag">Ollama</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">pytest</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/djuris72/yolo-docs-rag" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project: CNN Image Classifier -->
+          <article class="project-card">
+            <div class="project-card-inner">
+              <div class="project-header">
+                <div class="project-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="project-badges">
+                  <span class="badge badge-ai">AI / ML</span>
+                </div>
+              </div>
+              <h3 class="project-name">CNN Image Classifier</h3>
+              <p class="project-desc">
+                Convolutional Neural Network built in PyTorch to classify images of dogs and cats. Trained from scratch on labeled image data — learning feature extraction and visual pattern recognition.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">CNN</span>
+                <span class="tech-tag">Jupyter</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/djuris72/projekat_pas_macka" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project: ANPR System -->
           <article class="project-card project-featured">
             <div class="project-card-inner">
               <div class="project-header">
@@ -233,28 +302,26 @@
             </div>
           </article>
 
-          <!-- Project 2: Web Shop -->
+          <!-- Project: RaRoLP -->
           <article class="project-card">
             <div class="project-card-inner">
               <div class="project-header">
-                <div class="project-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                <div class="project-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
                 <div class="project-badges">
-                  <span class="badge badge-fullstack">Full-Stack</span>
+                  <span class="badge badge-ai">AI / CV</span>
                 </div>
               </div>
-              <h3 class="project-name">Web Shop</h3>
+              <h3 class="project-name">RaRoLP</h3>
               <p class="project-desc">
-                Full-stack e-commerce application showcasing hybrid database architecture — MongoDB for product catalog &amp; price history, PostgreSQL for users and orders. REST API backend with Express.js.
+                Recognition and reading of license plates — an earlier computer vision exploration using classical techniques, serving as the research foundation for the full ANPR bachelor's thesis system.
               </p>
               <div class="project-tech">
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">Express.js</span>
-                <span class="tech-tag">MongoDB</span>
-                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">OpenCV</span>
+                <span class="tech-tag">Computer Vision</span>
               </div>
               <div class="project-footer">
-                <a href="https://github.com/djuris72/web-shop" target="_blank" rel="noopener" class="project-link">
+                <a href="https://github.com/djuris72/RaRoLP" target="_blank" rel="noopener" class="project-link">
                   <i class="fa-brands fa-github"></i> View on GitHub
                 </a>
               </div>
@@ -291,7 +358,35 @@
             </div>
           </article>
 
-          <!-- Project 3: miniUpwork -->
+          <!-- Project: Web Shop -->
+          <article class="project-card">
+            <div class="project-card-inner">
+              <div class="project-header">
+                <div class="project-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                <div class="project-badges">
+                  <span class="badge badge-fullstack">Full-Stack</span>
+                </div>
+              </div>
+              <h3 class="project-name">Web Shop</h3>
+              <p class="project-desc">
+                Full-stack e-commerce application showcasing hybrid database architecture — MongoDB for product catalog &amp; price history, PostgreSQL for users and orders. REST API backend with Express.js.
+              </p>
+              <div class="project-tech">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">PostgreSQL</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/djuris72/web-shop" target="_blank" rel="noopener" class="project-link">
+                  <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project: miniUpwork -->
           <article class="project-card">
             <div class="project-card-inner">
               <div class="project-header">
@@ -319,60 +414,7 @@
             </div>
           </article>
 
-          <!-- Project 4: CNN Dog vs Cat -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <div class="project-icon"><i class="fa-solid fa-brain"></i></div>
-                <div class="project-badges">
-                  <span class="badge badge-ai">AI / ML</span>
-                </div>
-              </div>
-              <h3 class="project-name">CNN Image Classifier</h3>
-              <p class="project-desc">
-                Convolutional Neural Network built in PyTorch to classify images of dogs and cats. Trained from scratch on labeled image data — learning feature extraction and visual pattern recognition.
-              </p>
-              <div class="project-tech">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">PyTorch</span>
-                <span class="tech-tag">CNN</span>
-                <span class="tech-tag">Jupyter</span>
-              </div>
-              <div class="project-footer">
-                <a href="https://github.com/djuris72/projekat_pas_macka" target="_blank" rel="noopener" class="project-link">
-                  <i class="fa-brands fa-github"></i> View on GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 5: RaRoLP -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-header">
-                <div class="project-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-                <div class="project-badges">
-                  <span class="badge badge-ai">AI / CV</span>
-                </div>
-              </div>
-              <h3 class="project-name">RaRoLP</h3>
-              <p class="project-desc">
-                Recognition and reading of license plates — an earlier computer vision exploration using classical techniques, serving as the research foundation for the full ANPR bachelor's thesis system.
-              </p>
-              <div class="project-tech">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">OpenCV</span>
-                <span class="tech-tag">Computer Vision</span>
-              </div>
-              <div class="project-footer">
-                <a href="https://github.com/djuris72/RaRoLP" target="_blank" rel="noopener" class="project-link">
-                  <i class="fa-brands fa-github"></i> View on GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 6: Residents SK Website -->
+          <!-- Project: Residents SK -->
           <article class="project-card">
             <div class="project-card-inner">
               <div class="project-header">
@@ -426,7 +468,7 @@
               <div class="experience-body">
                 <div class="experience-top">
                   <h3 class="experience-role">AI Model Trainer &amp; Evaluator</h3>
-                  <span class="experience-period mono">Labelbox (Alignerr) · via Upwork (02.2026-06.2025)</span>
+                  <span class="experience-period mono">Labelbox (Alignerr) · via Upwork (02.2026 – 06.2026)</span>
                 </div>
                 <p class="experience-desc">
                   Working with generative AI models on a data-annotation platform — training and evaluating model outputs, and reviewing responses for reliability, accuracy, and relevance.

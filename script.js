@@ -63,7 +63,7 @@
 
   const lines = [
     { prompt: '~', cmd: 'whoami',                 out: 'dusan-djuris'                       },
-    { prompt: '~', cmd: 'cat skills.txt',          out: 'Python · Java · Spring Boot · AI/ML · React' },
+    { prompt: '~', cmd: 'cat skills.txt',          out: 'Python · Java · Spring Boot · AI/ML · RAG' },
     { prompt: '~', cmd: 'echo $STATUS',            out: 'open to opportunities 🚀'           },
     { prompt: '~', cmd: 'echo $LOOKING_FOR',    out: 'Backend / Full-stack / AI-ML opportunities'   },
   ];
@@ -160,6 +160,8 @@
     '@GetMapping("/api")',
     'async/await fetch()',
     'docker-compose up',
+    'reranker.predict(pairs)',
+    'collection.query(embedding)',
   ];
 
   const BLOB_COUNT = 12;
