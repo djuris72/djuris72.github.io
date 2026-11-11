@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dušan Đuriš — Software Engineer from Novi Sad, Serbia. Building intelligent systems, evaluated LLM/RAG pipelines and full-stack web experiences." />
+  <meta name="description" content="Dušan Đuriš — AI &amp; full-stack developer from Novi Sad. I build evaluated RAG/LLM systems and production-ready web apps. Book a free 15-minute call." />
   <meta name="keywords" content="software engineer, full-stack, machine learning, AI, LLM, RAG, Python, Java, Spring Boot, FastAPI, Docker, Novi Sad" />
   <meta name="author" content="Dušan Đuriš" />
   <meta property="og:title" content="Dušan Đuriš — Software Engineer" />
@@ -17,7 +17,7 @@
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <title>Dušan Đuriš — Software Engineer</title>
+  <title>Dušan Đuriš — AI &amp; Full-Stack Developer | RAG, LLM Evaluation, Spring Boot</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +28,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Dušan Đuriš","jobTitle":"AI & Full-Stack Developer","url":"https://djuris72.github.io/","email":"dukydjuris@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Novi Sad","addressCountry":"RS"},"sameAs":["https://github.com/djuris72","https://www.linkedin.com/in/du%C5%A1an-%C4%91uri%C5%A1-7053642a9/"],"knowsAbout":["RAG","LLM evaluation","Computer vision","Spring Boot","FastAPI","React"]}
+  </script>
 </head>
 <body>
 
@@ -42,8 +45,11 @@
         <li><a href="#home"     class="nav-link" data-section="home">Home</a></li>
         <li><a href="#about"    class="nav-link" data-section="about">About</a></li>
         <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
+        <li><a href="#process" class="nav-link" data-section="process">Process</a></li>
         <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
         <li><a href="#contact"  class="nav-link" data-section="contact">Contact</a></li>
+        <li><a href="https://cal.com/dusan-djuris-dnlois/15min" class="btn btn-primary nav-cta">Book a call</a></li>
       </ul>
 
       <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -75,17 +81,23 @@
           <span class="hero-name">Dušan Đuriš</span>
         </h1>
 
-        <p class="hero-subtitle">Software Engineer building<br class="br-desktop" /> intelligent systems &amp; full-stack experiences</p>
+        <p class="hero-subtitle">I build <span class="accent">evaluated AI / RAG systems</span><br class="br-desktop" /> and full-stack web apps that actually ship</p>
 
-        <p class="hero-desc">I build modern software solutions — from full-stack web applications to AI-powered systems, including retrieval-augmented generation (RAG) with a proper evaluation harness.</p>
+        <p class="hero-desc">Need an LLM feature you can trust, or a web app with a solid Java / Python backend? I measure what I build — one of my RAG pipelines went from 35% to 71% top-1 accuracy because I tested every change.</p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#contact"  class="btn btn-ghost">Contact Me</a>
+          <a href="https://cal.com/dusan-djuris-dnlois/15min" class="btn btn-primary"><i class="fa-solid fa-video"></i> Book a 15-min call</a>
+          <a href="#projects" class="btn btn-ghost">View Projects</a>
           <a href="Dusan_Djuris_CV.pdf" download="Dusan_Djuris_CV.pdf" class="btn btn-ghost">
           <i class="fa-solid fa-download"></i> Download CV
         </a>
         </div>
+
+        <ul class="micro-proof" aria-label="Quick proof">
+          <li><i class="fa-solid fa-chart-line"></i> RAG hit@1 <strong>0.35 → 0.71</strong></li>
+          <li><i class="fa-solid fa-robot"></i> LLM evaluator · Alignerr</li>
+          <li><i class="fa-solid fa-graduation-cap"></i> B.Sc. Software Eng., Singidunum</li>
+        </ul>
 
         <div class="hero-meta">
           <span class="hero-location"><i class="fa-solid fa-location-dot"></i> Novi Sad, Serbia</span>
@@ -96,111 +108,9 @@
         </div>
       </div>
 
-      <div class="hero-terminal" aria-hidden="true">
-        <div class="terminal-bar">
-          <span class="t-dot t-red"></span>
-          <span class="t-dot t-yellow"></span>
-          <span class="t-dot t-green"></span>
-          <span class="t-title mono">~ dukydjuris@gmail.com</span>
-        </div>
-        <div class="terminal-body mono" id="terminalBody"></div>
-      </div>
-    </section>
-
-    <!-- ─── ABOUT ─────────────────────────────────────────────────────── -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag mono">01 / about</span>
-          <h2 class="section-title">About Me</h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-bio">
-            <p class="about-lead">
-              I enjoy building things — from full-stack web apps with databases, to AI models that classify images or recognize license plates. I love tackling problems that sit at the intersection of <span class="accent">software</span> and <span class="highlight">intelligence</span>.
-            </p>
-            <p class="about-body">
-              Passionate software engineer focused on solving problems through technology. I enjoy creating systems that combine software engineering with intelligent solutions. Software Engineering graduate of the University Singidunum, with a background in IT from secondary school. My latest project is an evaluated RAG system over the Ultralytics YOLO documentation, where I learned to measure AI systems instead of just demoing them.
-            </p>
-            <div class="about-stats">
-              <div class="stat"><span class="stat-num">8</span><span class="stat-label">Projects</span></div>
-              <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Coding</span></div>
-              <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Curiosity</span></div>
-            </div>
-          </div>
-
-          <div class="about-skills">
-            <h3 class="skills-heading">Technologies</h3>
-            <div class="skills-groups">
-
-              <div class="skill-group">
-                <span class="skill-group-label mono">Languages</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">Java</span>
-                  <span class="skill-tag">JavaScript</span>
-                  <span class="skill-tag">HTML5</span>
-                  <span class="skill-tag">CSS3</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label mono">AI / ML</span>
-                <div class="skill-tags">
-                  <span class="skill-tag accent-tag">PyTorch</span>
-                  <span class="skill-tag accent-tag">YOLOv8</span>
-                  <span class="skill-tag accent-tag">OpenCV</span>
-                  <span class="skill-tag accent-tag">EasyOCR</span>
-                  <span class="skill-tag accent-tag">scikit-learn</span>
-                  <span class="skill-tag accent-tag">Jupyter</span>
-                  <span class="skill-tag accent-tag">RAG</span>
-                  <span class="skill-tag accent-tag">LLM Evaluation</span>
-                  <span class="skill-tag accent-tag">sentence-transformers</span>
-                  <span class="skill-tag accent-tag">Ollama</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label mono">Backend</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">Spring Boot</span>
-                  <span class="skill-tag">Node.js</span>
-                  <span class="skill-tag">Express.js</span>
-                  <span class="skill-tag">REST APIs</span>
-                  <span class="skill-tag">FastAPI</span>
-                  <span class="skill-tag">Maven</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label mono">Databases</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">MongoDB</span>
-                  <span class="skill-tag">PostgreSQL</span>
-                  <span class="skill-tag">MySQL</span>
-                  <span class="skill-tag">Mongoose</span>
-                  <span class="skill-tag">Sequelize</span>
-                  <span class="skill-tag">Spring Data JPA</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label mono">Frontend &amp; Tools</span>
-                <div class="skill-tags">
-                  <span class="skill-tag">React</span>
-                  <span class="skill-tag">Thymeleaf</span>
-                  <span class="skill-tag">Docker</span>
-                  <span class="skill-tag">pytest</span>
-                  <span class="skill-tag">Git</span>
-                  <span class="skill-tag">GitHub</span>
-                  <span class="skill-tag">Linux</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
+      <div class="hero-visual" id="heroVisual">
+        <canvas class="hero-net" id="heroNet" aria-hidden="true"></canvas>
+        <img src="photo.png" alt="Dušan Đuriš" class="hero-portrait" width="432" height="578" fetchpriority="high" />
       </div>
     </section>
 
@@ -229,6 +139,11 @@
               <p class="project-desc">
                 Retrieval-augmented question answering over the Ultralytics YOLO documentation, built to be measured. A hand-written evaluation set drove every decision: a source filter and a cross-encoder reranker raised hit@1 from 0.35 to 0.71, and reading failed answers exposed a chunking bug (the argument tables were missing from the index) whose fix lifted hit@5 from 0.87 to 0.97. Includes a held-out set run once, local LLMs via Ollama, a FastAPI service, Docker and unit tests.
               </p>
+              <dl class="case-study">
+                <div><dt>Problem</dt><dd>LLM answers about technical docs were hard to trust and impossible to compare.</dd></div>
+                <div><dt>Solution</dt><dd>Hand-written eval set, source filter, cross-encoder reranker, fixed a chunking bug found by reading failures.</dd></div>
+                <div><dt>Result</dt><dd>hit@1 0.35 → 0.71, hit@5 0.87 → 0.97, shipped as a Dockerized FastAPI service.</dd></div>
+              </dl>
               <div class="project-tech">
                 <span class="tech-tag">Python</span>
                 <span class="tech-tag">RAG</span>
@@ -287,6 +202,11 @@
               <p class="project-desc">
                 Automatic Number Plate Recognition system built as a bachelor's thesis. Three approaches: classical CV pipeline, custom CNN classifier, and fine-tuned YOLOv8 nano — compared rigorously on real-world plate data.
               </p>
+              <dl class="case-study">
+                <div><dt>Problem</dt><dd>Choose a plate-recognition approach based on evidence, not hype.</dd></div>
+                <div><dt>Solution</dt><dd>Built classical CV, custom CNN and fine-tuned YOLOv8n pipelines on the same real-world data.</dd></div>
+                <div><dt>Result</dt><dd>Rigorous three-way comparison, delivered as my bachelor’s thesis.</dd></div>
+              </dl>
               <div class="project-tech">
                 <span class="tech-tag">Python</span>
                 <span class="tech-tag">PyTorch</span>
@@ -342,6 +262,11 @@
               <p class="project-desc">
               Automated access control system that recognizes license plates from an image and grants or denies entry based on a vehicle whitelist. Extended follow-up to my bachelor's thesis — built as three independent services (ML, backend, frontend) communicating over REST, with JWT auth and full audit logging.
               </p>
+              <dl class="case-study">
+                <div><dt>Problem</dt><dd>Gate entry needs fast, auditable, automated plate checks.</dd></div>
+                <div><dt>Solution</dt><dd>Three REST services (ML, Spring Boot backend, React frontend) with JWT auth and a vehicle whitelist.</dd></div>
+                <div><dt>Result</dt><dd>Working end-to-end system with full audit logging, runnable via Docker.</dd></div>
+              </dl>
               <div class="project-tech">
               <span class="tech-tag">Python</span>
               <span class="tech-tag">YOLOv8</span>
@@ -447,6 +372,53 @@
             <i class="fa-brands fa-github"></i> See all on GitHub
           </a>
         </div>
+        <div class="cta-block reveal"><div><h3>Like what you see?</h3><p>Tell me about your project — the first call is free and takes 15 minutes.</p></div><a href="https://cal.com/dusan-djuris-dnlois/15min" class="btn btn-primary"><i class="fa-solid fa-video"></i> Book a 15-min call</a></div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ──────────────────────────────────────────────────── -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">03 / services</span>
+          <h2 class="section-title">What I Can Do For You</h2>
+          <p class="section-sub">Three things, done properly.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>AI / RAG &amp; LLM Evaluation</h3><p>Retrieval-augmented Q&amp;A over your documents, with an evaluation set so you know it works — local models via Ollama or hosted APIs.</p></article>
+          <article class="service-card"><i class="fa-solid fa-layer-group"></i><h3>Full-Stack Web Apps</h3><p>REST backends (Spring Boot, FastAPI, Node.js), SQL / NoSQL databases and React or server-rendered frontends, containerized with Docker.</p></article>
+          <article class="service-card"><i class="fa-solid fa-eye"></i><h3>Computer Vision</h3><p>Image classification, detection and OCR with PyTorch, YOLOv8 and OpenCV — from prototype to a service your app can call.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROCESS ───────────────────────────────────────────────────── -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">04 / process</span>
+          <h2 class="section-title">How We Work Together</h2>
+          <p class="section-sub">Clear steps, no surprises.</p>
+        </div>
+        <ol class="process-list">
+          <li><span class="mono">01</span><h3>Discovery call</h3><p>15 minutes: your goal, users and constraints.</p></li>
+          <li><span class="mono">02</span><h3>Plan &amp; estimate</h3><p>Scope, milestones and timeline in writing.</p></li>
+          <li><span class="mono">03</span><h3>Design &amp; build</h3><p>Small iterations with regular demos.</p></li>
+          <li><span class="mono">04</span><h3>Test &amp; measure</h3><p>Automated tests and, for AI, an evaluation set.</p></li>
+          <li><span class="mono">05</span><h3>Launch &amp; support</h3><p>Deployment, handover and docs.</p></li>
+        </ol>
+        <div class="cta-block reveal"><div><h3>Ready to start?</h3><p>Book a call and we’ll go through step one together.</p></div><a href="https://cal.com/dusan-djuris-dnlois/15min" class="btn btn-primary"><i class="fa-solid fa-video"></i> Book a 15-min call</a></div>
+      </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS (hidden until you have real ones) ────────────── -->
+    <section class="section" id="testimonials" hidden>
+      <div class="container">
+        <div class="section-head"><span class="section-tag mono">05 / testimonials</span><h2 class="section-title">Client Feedback</h2></div>
+        <div class="testimonials-grid">
+          <!-- Real quotes only. Remove "hidden" on the section when ready.
+          <figure class="testimonial"><blockquote>“Quote here.”</blockquote><figcaption><img src="client.jpg" alt="" width="44" height="44" /><span><strong>Client Name</strong><br />Role, Company</span></figcaption></figure> -->
+        </div>
       </div>
     </section>
 
@@ -454,7 +426,7 @@
     <section class="section" id="experience">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag mono">03 / experience</span>
+          <span class="section-tag mono">06 / experience</span>
           <h2 class="section-title">Experience</h2>
           <p class="section-sub">Paid work outside the classroom.</p>
         </div>
@@ -490,9 +462,9 @@
     <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag mono">04 / contact</span>
+          <span class="section-tag mono">07 / contact</span>
           <h2 class="section-title">Get In Touch</h2>
-          <p class="section-sub">Have a project in mind, or just want to say hello? My inbox is open.</p>
+          <p class="section-sub">Skip the back-and-forth — book a call, or send a message and I’ll reply within 24 hours.</p>
         </div>
 
         <div class="contact-grid">
@@ -502,6 +474,7 @@
               I'm currently open to new opportunities — full-time roles, internships, or interesting freelance projects. Whether you have a question or just want to connect, feel free to reach out.
             </p>
 
+            <a href="https://cal.com/dusan-djuris-dnlois/15min" class="btn btn-primary btn-full call-btn"><i class="fa-solid fa-video"></i> Book a free 15-min call</a>
             <div class="contact-links">
               <a href="https://github.com/djuris72" target="_blank" rel="noopener" class="contact-link">
                 <i class="fa-brands fa-github"></i>
@@ -564,6 +537,8 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>

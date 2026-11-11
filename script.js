@@ -56,85 +56,77 @@
 })();
 
 
-/* ── 3. Terminal typewriter ──────────────────────────────────── */
-(function initTerminal() {
-  const body = document.getElementById('terminalBody');
-  if (!body) return;
+/* ── 3. Neural network around portrait ───────────────────────── */
+(function initNet() {
+  const cv = document.getElementById('heroNet');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, nodes = [], mouse = { x: -999, y: -999 }, running = true;
 
-  const lines = [
-    { prompt: '~', cmd: 'whoami',                 out: 'dusan-djuris'                       },
-    { prompt: '~', cmd: 'cat skills.txt',          out: 'Python · Java · Spring Boot · AI/ML · RAG' },
-    { prompt: '~', cmd: 'echo $STATUS',            out: 'open to opportunities 🚀'           },
-    { prompt: '~', cmd: 'echo $LOOKING_FOR',    out: 'Backend / Full-stack / AI-ML opportunities'   },
-  ];
-
-  const CHAR_DELAY  = 38;   // ms per character
-  const LINE_PAUSE  = 700;  // ms after output before next prompt
-  const START_DELAY = 800;  // ms before animation begins
-
-  let html = '';
-
-  function appendLine(text, cls = '') {
-    html += `<div class="${cls}">${text}</div>`;
-    body.innerHTML = html;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(70, Math.max(34, (w * h) / 5500)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      r: 1.4 + Math.random() * 1.8,
+      hot: Math.random() < .18,           // some nodes glow violet
+    }));
   }
 
-  async function typeLine({ prompt, cmd, out }) {
-    return new Promise(resolve => {
-      // Prompt
-      const promptEl = document.createElement('div');
-      promptEl.innerHTML = `<span style="color:var(--highlight)">❯</span> `;
-      body.appendChild(promptEl);
-      html = body.innerHTML;
-
-      // Type command character by character
-      let i = 0;
-      const interval = setInterval(() => {
-        promptEl.innerHTML =
-          `<span style="color:var(--highlight)">❯</span> ` +
-          `<span style="color:var(--accent)">${cmd.slice(0, i + 1)}</span>` +
-          `<span class="cursor" style="border-right:2px solid var(--accent);animation:blink 1s step-end infinite"> </span>`;
-        i++;
-        if (i >= cmd.length) {
-          clearInterval(interval);
-          // Remove cursor, show output
-          setTimeout(() => {
-            promptEl.innerHTML =
-              `<span style="color:var(--highlight)">❯</span> ` +
-              `<span style="color:var(--accent)">${cmd}</span>`;
-            html = body.innerHTML;
-            const outEl = document.createElement('div');
-            outEl.style.cssText = 'color:var(--text);padding-left:.25rem;margin-bottom:.6rem;';
-            outEl.textContent = out;
-            body.appendChild(outEl);
-            html = body.innerHTML;
-            setTimeout(resolve, LINE_PAUSE);
-          }, 200);
-        }
-      }, CHAR_DELAY);
-    });
-  }
-
-  // Inject blink keyframe once
-  if (!document.getElementById('terminalStyle')) {
-    const s = document.createElement('style');
-    s.id = 'terminalStyle';
-    s.textContent = '@keyframes blink{50%{opacity:0}}';
-    document.head.appendChild(s);
-  }
-
-  async function runTerminal() {
-    await delay(START_DELAY);
-    for (const line of lines) {
-      await typeLine(line);
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    const LINK = Math.min(w, h) * .26, MOUSE = LINK * 1.15;
+    for (const n of nodes) {
+      if (!reduce) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+        const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < MOUSE && d > 1) { n.x += (dx / d) * -.35; n.y += (dy / d) * -.35; } // gently pulled to cursor
+      }
     }
-    // Blinking final cursor
-    const cursor = document.createElement('div');
-    cursor.innerHTML = `<span style="color:var(--highlight)">❯</span> <span style="border-right:2px solid var(--accent);animation:blink 1s step-end infinite"> </span>`;
-    body.appendChild(cursor);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `rgba(88,166,255,${(1 - d / LINK) * .45})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (dm < MOUSE) {
+        ctx.strokeStyle = `rgba(188,140,255,${(1 - dm / MOUSE) * .7})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    for (const n of nodes) {
+      ctx.fillStyle = n.hot ? 'rgba(188,140,255,.95)' : 'rgba(88,166,255,.9)';
+      ctx.shadowColor = n.hot ? '#bc8cff' : '#58A6FF';
+      ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
   }
 
-  runTerminal();
+  function loop() { if (running) frame(); requestAnimationFrame(loop); }
+
+  resize(); frame();
+  window.addEventListener('resize', resize);
+  const hero = cv.closest('.hero');
+  hero.addEventListener('mousemove', e => {
+    const r = cv.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+  new IntersectionObserver(e => { running = e[0].isIntersecting; }).observe(cv);
+  if (!reduce) requestAnimationFrame(loop);
 })();
 
 
@@ -194,7 +186,7 @@
   // Add .reveal to all section children that should animate in
   const targets = document.querySelectorAll(
     '.section-head, .about-bio, .about-skills, .stat, ' +
-    '.skill-group, .project-card, .experience-card, .contact-info, .contact-form, ' +
+    '.skill-group, .cta-block, .service-card, .process-list li, .testimonial, .project-card, .experience-card, .contact-info, .contact-form, ' +
     '.footer-brand, .footer-nav'
   );
 
@@ -211,8 +203,6 @@
 
   targets.forEach(el => observer.observe(el));
 })();
-
-
 /* ── 6. Contact form with EmailJS ────────────────────────────── */
 /*
    SETUP (one-time):
